@@ -1,22 +1,17 @@
-# Architecture
-
-## Architecture Diagram
-
-```mermaid
 flowchart TD
     client[Web / Mobile Client]
     express[Express App]
-    middleware[Middleware\nValidation + Auth + Error Handling]
+
     routes[Routes]
+    middleware[Middleware\nValidation + Auth + Error Handling]
     controllers[Controllers]
     services[Services]
     models[Models]
-    views[Views]
     mysql[(MySQL)]
-    ext[External Providers]
-    ors[OpenRouteService]
-    nom[Nominatim]
-    meteo[Open-Meteo]
+
+    openRouteService[OpenRouteService]
+    nominatim[Nominatim]
+    openMeteo[Open-Meteo]
 
     client --> express
     express --> routes
@@ -25,8 +20,7 @@ flowchart TD
     controllers --> services
     services --> models
     models --> mysql
-    controllers --> views
-    services --> ext
-    ext --> ors
-    ext --> nom
-    ext --> meteo
+
+    services --> openRouteService
+    services --> nominatim
+    services --> openMeteo
