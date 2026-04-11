@@ -1,23 +1,23 @@
-# 🚀 Wasel Mobility Platform
+# Wasel Mobility Incident API Wiki
 
-Smart Mobility & Checkpoint Intelligence API
+Node.js and Express REST API for a mobility incident platform.
 
-## Overview
-Wasel is a backend RESTful API system that provides structured mobility intelligence including incidents, checkpoints, and alerts.
+## System Summary
 
-## Features
-- Incident & checkpoint management
-- Crowdsourced reporting
-- Alerts & subscriptions
-- External API integrations (routing + weather)
-- JWT Authentication
-- Docker deployment
+The service manages:
+- Authentication
+- Incidents
+- Community reports
+- Checkpoints
+- Alerts
+- Moderation logs
+- External location enrichment
 
-## API Base URL
-/api/v1
+## Key Features
 
-## Tech Stack
-- Node.js
-- Express
-- MySQL
-- Docker
+- REST API under `/api/v1`
+- JWT authentication + refresh tokens
+- Role-based access control (admin, moderator, citizen)
+- MySQL database
+- External APIs integration (routing, geocoding, weather)
+- k6 performance testing suite
