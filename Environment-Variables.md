@@ -17,4 +17,4 @@ The application requires the following environment variables:
 ### External APIs
 - OPENROUTE_SERVICE_API_KEY: API key for routing service
 - NOMINATIM_USER_AGENT: Identifier for geocoding service
--Ope wether map api
+- Ope wether map api
