@@ -1,76 +1,44 @@
-The backend of the Wasel Mobility Incident API follows a layered architecture (MVC + Service Layer) to ensure separation of concerns, maintainability, and scalability.
+## Backend Layers
 
-Server Layer
+The backend follows a layered architecture (MVC + Service Layer) to ensure clear separation of concerns.
 
-The entry point of the application is server.js.
-It is responsible for:
+- Server Layer:
+  - Entry point (server.js)
+  - Initializes Express
+  - Parses JSON requests
+  - Mounts routes
+  - Handles global errors
 
-Initializing the Express application
-Enabling JSON parsing
-Mounting API routes
-Registering global error handling middleware
-Routes Layer
+- Routes Layer:
+  - Defines API endpoints
+  - Connects routes to controllers
+  - Applies validation and authentication middleware
 
-Located in src/routes/.
-This layer defines all API endpoints and connects them with the appropriate middleware.
+- Controllers Layer:
+  - Receives requests
+  - Calls service layer
+  - Returns responses
+  - Keeps logic minimal (thin controllers)
 
-Responsibilities:
+- Services Layer:
+  - Contains business logic
+  - Handles authentication workflows
+  - Communicates with database
+  - Integrates external APIs
 
-Mapping HTTP requests to controllers
-Applying validation middleware
-Applying authentication and authorization rules
-Controllers Layer
+- Models Layer:
+  - Executes SQL queries
+  - Interacts with MySQL using mysql2/promise
 
-Located in src/controllers/.
-Controllers act as intermediaries between routes and services.
+- Middleware Layer:
+  - Handles validation
+  - Verifies JWT authentication
+  - Enforces role-based authorization
+  - Manages errors
 
-Responsibilities:
+- Views Layer:
+  - Formats responses
+  - Ensures consistent JSON output
 
-Receiving incoming requests
-Calling the appropriate service functions
-Returning responses to the client
-
-Controllers are intentionally kept thin to avoid business logic duplication.
-
-Services Layer
-
-Located in src/services/.
-This is the core business logic layer of the application.
-
-Responsibilities:
-
-Implementing business rules
-Handling authentication workflows
-Coordinating database operations
-Integrating with external APIs
-Models Layer
-
-Located in src/models/.
-Responsible for direct interaction with the database.
-
-Responsibilities:
-
-Executing SQL queries
-Managing data persistence
-Using mysql2/promise for database communication
-Middleware Layer
-
-Located in src/middleware/.
-
-Responsibilities:
-
-Request validation
-Authentication (JWT verification)
-Authorization (role-based access control)
-Error handling
-Views Layer
-
-Located in src/views/.
-
-Responsibilities:
-
-Formatting API responses
-Ensuring consistent JSON structure across the application
-Summary
-
-This layered design improves code organization, promotes reuse, and simplifies testing and maintenance.
+- Summary:
+  - Improves maintainability, scalability, and code organization
